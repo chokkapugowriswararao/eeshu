@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fdf5f6;
+            color: #1a1a1a;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #reel-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            height: 85vh;
+            overflow: hidden;
+            z-index: 10;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.6);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+        }
+
+        #reel-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('photo.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.8s ease;
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .screen.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .screen.passed {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #2c2c2c;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid #d81b60;
+            background: rgba(255, 255, 255, 0.8);
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            font-weight: 600;
+            width: min(100%, 420px);
+            max-width: 100%;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #d81b60, #ff4081);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.4);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #error-msg {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            height: 20px;
+            font-weight: 600;
+        }
+
+        .gift-form {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed #ff4081;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .gift-form label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .gift-form input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: #d81b60;
+        }
+
+        .piggy-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        @media (max-width: 760px) {
+            #reel-container {
+                width: 100%;
+                border-radius: 0;
+                height: 100vh;
+            }
+
+            .screen {
+                padding: 30px 20px;
+            }
+
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+
+            p {
+                font-size: 1.05rem;
+                margin-bottom: 24px;
+            }
+
+            .btn-next {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="reel-container">
+        <div class="screen active" id="screen-0">
+            <h2>Security Check 🔒</h2>
+            <p>What do I like most about you? (Answer in Telugu)</p>
+            <input type="text" id="secret-answer" placeholder="Type your answer here..." autocomplete="off">
+            <button class="btn-next" type="button" onclick="checkPassword()">Unlock 🔓</button>
+            <div id="error-msg"></div>
+        </div>
+
+        <div class="screen" id="screen-1">
+            <h1>Happy birthday buggali bestie Eeshu ✨🥳💖</h1>
+            <p>Ready for a little journey?</p>
+            <button class="btn-next" type="button" onclick="nextScreen(1, 2)">Next ➔</button>
+        </div>
+
+        <div class="screen" id="screen-2">
+            <p>Thanks for being with me all the time. Intha english vaddule simple gaa cheppalante, my bestest friend ee nv. Nv tidithe tirigi tidathav, nv tittina nanne malli tidathav, edhina nadhe tappu laa chesthaav... but these all are so cute. Cheppaga some one should take me for granted ani, alaane untaav. Nv konnatlo mohamatam still tisey avi, inka prati problem ki daggaruntaav help cheylekapoyina.</p>
+            <button class="btn-next" type="button" onclick="nextScreen(2, 3)">Next ➔</button>
+        </div>
+
+        <div class="screen" id="screen-3">
+            <p>Nenevarnina friends lo chinnappatnundi neeantha istapadatam, neela tittinchukotam oka friend kosam edchaa adhi kuda daggara ledhu manishini miss aytunna ante adhi first and last nvee untaav naku.</p>
+            <button class="btn-next" type="button" onclick="nextScreen(3, 4)">Next ➔</button>
+        </div>
+
+        <div class="screen" id="screen-4">
+            <p>Nv nannu elaa chusthaavo naku telusu neeeku telusu but ilaa alaa ani maniddaram godava start chesthaam chudu, adhi undaale mana relation. Cheppalante viparitham ayna friendship.</p>
+            <button class="btn-next" type="button" onclick="nextScreen(4, 5)">Next ➔</button>
+        </div>
+
+        <div class="screen" id="screen-5">
+            <div class="piggy-icon">🐷</div>
+            <p>Na piggy bank nv... adhithe sure but dabbulu daayaniki kadhu, tiyyaniki!</p>
+            <button class="btn-next" type="button" onclick="nextScreen(5, 6)">Next ➔</button>
+        </div>
+
+        <div class="screen" id="screen-6">
+            <h1>Happy birthday bangaram ❤️ my bangaram ,,,,</h1>
+            <p>Keep buggalu the same, sannabadaku!</p>
+            <h2>Happy birthday putiki 🎉🎂</h2>
+            <button class="btn-next" type="button" onclick="nextScreen(6, 7)">One More Thing ➔</button>
+        </div>
+
+        <div class="screen" id="screen-7">
+            <h2>Time for a Gift! 🎁</h2>
+            <p>By the end of this year, what gift do you want from me?</p>
+            <form id="giftForm" class="gift-form">
+                <label><input type="radio" name="gift" value="Comet shoes" required> Comet shoes 👟</label>
+                <label><input type="radio" name="gift" value="Whatever you choose"> Whatever you choose 🤷‍♀️</label>
+                <label><input type="radio" name="gift" value="Gowri visiting Teju"> Gowri visiting Teju ✈️</label>
+                <label><input type="radio" name="gift" value="Nike shoes"> Nike shoes 🏃‍♀️</label>
+                <label><input type="radio" name="gift" value="Cute dress from Gowri"> Cute dress from Gowri 👗</label>
+                <button class="btn-next btn-full" type="submit">Send to Gowri 💌</button>
+                <div id="submitMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const giftForm = document.getElementById('giftForm');
+        const submitMessage = document.getElementById('submitMessage');
+
+        function checkPassword() {
+            const input = document.getElementById('secret-answer').value.toLowerCase().trim();
+            const error = document.getElementById('error-msg');
+            if (input === 'buggalu') {
+                nextScreen(0, 1);
+            } else {
+                error.innerText = 'Wrong answer! Try again 😜';
+                setTimeout(() => error.innerText = '', 3000);
+            }
+        }
+
+        document.getElementById('secret-answer').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                checkPassword();
+            }
+        });
+
+        function nextScreen(currentIdx, nextIdx) {
+            const current = document.getElementById(`screen-${currentIdx}`);
+            const next = document.getElementById(`screen-${nextIdx}`);
+            if (!current || !next) return;
+            current.classList.remove('active');
+            current.classList.add('passed');
+            next.classList.add('active');
+        }
+
+        giftForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const selectedOption = giftForm.querySelector('input[name="gift"]:checked');
+            if (!selectedOption) {
+                submitMessage.textContent = 'Please choose one gift before submitting.';
+                submitMessage.style.color = '#c01f41';
+                return;
+            }
+
+            const giftChoice = selectedOption.value;
+            submitMessage.textContent = 'Sending your choice...';
+            submitMessage.style.color = '#4a4f6f';
+
+            try {
+                const response = await fetch('/submit-gift', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ giftChoice }),
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    submitMessage.textContent = 'Your wish is saved! Thank you, love you.';
+                    submitMessage.style.color = '#1a6a5f';
+                } else {
+                    submitMessage.textContent = result.message || 'Sorry, something went wrong. Please try again.';
+                    submitMessage.style.color = '#c01f41';
+                }
+            } catch (error) {
+                submitMessage.textContent = 'Unable to connect to the server. Please check it.';
+                submitMessage.style.color = '#c01f41';
+            }
+        });
+    </script>
+</body>
+</html>
