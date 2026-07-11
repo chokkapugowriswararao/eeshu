@@ -47,15 +47,128 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('photo.jpg');
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+            opacity: 1;
+            z-index: -1;
+        }
+
+        #reel-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
             background-size: cover;
             background-position: center;
-            opacity: 0.15;
+            background-color: rgba(0, 0, 0, 0.24);
+            background-blend-mode: multiply;
+            opacity: 0.85;
+            filter: brightness(0.75);
             z-index: -1;
+            pointer-events: none;
+        }
+
+        .screen.bg-1::before {
+            background-image: url('photo.jpg.jpeg');
+        }
+        .screen.bg-2::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.33.24.jpeg');
+        }
+        .screen.bg-3::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.33.24 (1).jpeg');
+        }
+        .screen.bg-4::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.33.24 (2).jpeg');
+        }
+        .screen.bg-5::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.36.24.jpeg');
+        }
+        .screen.bg-6::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.33.24 (1).jpeg');
+        }
+        .screen.bg-7::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.33.24 (2).jpeg');
+        }
+        .screen.bg-8::before {
+            background-image: url('WhatsApp Image 2026-07-11 at 23.36.24.jpeg');
+        }
+        .screen.bg-9::before {
+            background: linear-gradient(135deg, rgba(255, 229, 214, 0.88), rgba(255, 246, 240, 0.9));
         }
 
         .screen {
             position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.8s ease;
+            transform: translateX(100%);
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .crackers {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .crackers span {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff9b8 0%, #ffb034 45%, #ff4834 100%);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.3);
+            animation: crack 1.6s ease-out infinite;
+        }
+
+        .crackers span:nth-child(1) { top: 12%; left: 15%; --x: 80px; --y: -60px; animation-delay: 0.2s; }
+        .crackers span:nth-child(2) { top: 18%; left: 75%; --x: -90px; --y: -40px; animation-delay: 0.4s; }
+        .crackers span:nth-child(3) { top: 45%; left: 20%; --x: 60px; --y: 50px; animation-delay: 0.6s; }
+        .crackers span:nth-child(4) { top: 60%; left: 10%; --x: 90px; --y: 40px; animation-delay: 0.8s; }
+        .crackers span:nth-child(5) { top: 25%; left: 50%; --x: 0px; --y: 70px; animation-delay: 1s; }
+        .crackers span:nth-child(6) { top: 72%; left: 55%; --x: -85px; --y: -30px; animation-delay: 1.2s; }
+        .crackers span:nth-child(7) { top: 85%; left: 30%; --x: 110px; --y: -50px; animation-delay: 1.4s; }
+        .crackers span:nth-child(8) { top: 48%; left: 82%; --x: -70px; --y: 70px; animation-delay: 1.6s; }
+
+        @keyframes crack {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            10% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            60% {
+                opacity: 0.6;
+                transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0);
+            }
+        }
+
+        .screen {
             top: 0;
             left: 0;
             width: 100%;
@@ -79,6 +192,30 @@
         .screen.passed {
             transform: translateX(-100%);
             opacity: 0;
+        }
+
+        .screen.bg-1 h1,
+        .screen.bg-1 h2,
+        .screen.bg-1 p,
+        .screen.bg-1 input[type="text"],
+        .screen.bg-1 button {
+            color: #ff8dc4;
+        }
+
+        .screen.bg-1 h2 {
+            color: #d32f2f;
+        }
+
+        .screen:not(.bg-1) h1,
+        .screen:not(.bg-1) h2,
+        .screen:not(.bg-1) p,
+        .screen:not(.bg-1) label,
+        .screen:not(.bg-1) .message {
+            color: #d32f2f;
+        }
+
+        .screen:not(.bg-1) .gift-form input[type="radio"] {
+            accent-color: #d32f2f;
         }
 
         h1, h2 {
@@ -147,11 +284,33 @@
         }
 
         #error-msg {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #d32f2f;
             color: #d32f2f;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            height: 20px;
-            font-weight: 600;
+            padding: 16px 24px;
+            border-radius: 24px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+            font-size: 1rem;
+            font-weight: 700;
+            min-width: 260px;
+            max-width: 90%;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 20;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+        }
+
+        #error-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
         }
 
         .gift-form {
@@ -223,7 +382,17 @@
 </head>
 <body>
     <div id="reel-container">
-        <div class="screen active" id="screen-0">
+        <div class="crackers">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="screen active bg-1" id="screen-0">
             <h2>Security Check 🔒</h2>
             <p>What do I like most about you? (Answer in Telugu)</p>
             <input type="text" id="secret-answer" placeholder="Type your answer here..." autocomplete="off">
@@ -231,41 +400,46 @@
             <div id="error-msg"></div>
         </div>
 
-        <div class="screen" id="screen-1">
+        <div class="screen bg-2" id="screen-1">
             <h1>Happy birthday buggali bestie Eeshu ✨🥳💖</h1>
             <p>Ready for a little journey?</p>
             <button class="btn-next" type="button" onclick="nextScreen(1, 2)">Next ➔</button>
         </div>
 
-        <div class="screen" id="screen-2">
+        <div class="screen bg-3" id="screen-2">
             <p>Thanks for being with me all the time. Intha english vaddule simple gaa cheppalante, my bestest friend ee nv. Nv tidithe tirigi tidathav, nv tittina nanne malli tidathav, edhina nadhe tappu laa chesthaav... but these all are so cute. Cheppaga some one should take me for granted ani, alaane untaav. Nv konnatlo mohamatam still tisey avi, inka prati problem ki daggaruntaav help cheylekapoyina.</p>
             <button class="btn-next" type="button" onclick="nextScreen(2, 3)">Next ➔</button>
         </div>
 
-        <div class="screen" id="screen-3">
+        <div class="screen bg-4" id="screen-3">
             <p>Nenevarnina friends lo chinnappatnundi neeantha istapadatam, neela tittinchukotam oka friend kosam edchaa adhi kuda daggara ledhu manishini miss aytunna ante adhi first and last nvee untaav naku.</p>
             <button class="btn-next" type="button" onclick="nextScreen(3, 4)">Next ➔</button>
         </div>
 
-        <div class="screen" id="screen-4">
+        <div class="screen bg-5" id="screen-4">
             <p>Nv nannu elaa chusthaavo naku telusu neeeku telusu but ilaa alaa ani maniddaram godava start chesthaam chudu, adhi undaale mana relation. Cheppalante viparitham ayna friendship.</p>
             <button class="btn-next" type="button" onclick="nextScreen(4, 5)">Next ➔</button>
         </div>
 
-        <div class="screen" id="screen-5">
+        <div class="screen bg-6" id="screen-5">
             <div class="piggy-icon">🐷</div>
             <p>Na piggy bank nv... adhithe sure but dabbulu daayaniki kadhu, tiyyaniki!</p>
             <button class="btn-next" type="button" onclick="nextScreen(5, 6)">Next ➔</button>
         </div>
 
-        <div class="screen" id="screen-6">
+        <div class="screen bg-7" id="screen-6">
             <h1>Happy birthday bangaram ❤️ my bangaram ,,,,</h1>
             <p>Keep buggalu the same, sannabadaku!</p>
             <h2>Happy birthday putiki 🎉🎂</h2>
             <button class="btn-next" type="button" onclick="nextScreen(6, 7)">One More Thing ➔</button>
         </div>
 
-        <div class="screen" id="screen-7">
+        <div class="screen bg-8" id="screen-7">
+            <p>nannu matram eppatniki marchipoke nve naku anni bestest manishi nenu edcha ante adhi specail ee kani edchinakonni vatki reason ante nv natho levani love you nanu matram vadileku</p>
+            <button class="btn-next" type="button" onclick="nextScreen(7, 8)">Next ➔</button>
+        </div>
+
+        <div class="screen bg-9" id="screen-8">
             <h2>Time for a Gift! 🎁</h2>
             <p>By the end of this year, what gift do you want from me?</p>
             <form id="giftForm" class="gift-form">
@@ -283,15 +457,50 @@
     <script>
         const giftForm = document.getElementById('giftForm');
         const submitMessage = document.getElementById('submitMessage');
+        const errorMessage = document.getElementById('error-msg');
+        let errorTimeout = null;
 
-        function checkPassword() {
-            const input = document.getElementById('secret-answer').value.toLowerCase().trim();
-            const error = document.getElementById('error-msg');
-            if (input === 'buggalu') {
+        async function saveAnswerAttempt(answerText) {
+            const response = await fetch('/submit-answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ answerText }),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.message || 'Unable to save answer attempt');
+            }
+            return result;
+        }
+
+        async function checkPassword() {
+            const input = document.getElementById('secret-answer').value.trim();
+            errorMessage.innerText = '';
+            errorMessage.classList.remove('show');
+            clearTimeout(errorTimeout);
+
+            try {
+                await saveAnswerAttempt(input);
+            } catch (err) {
+                console.error('Failed to save answer attempt:', err);
+                errorMessage.innerText = 'Unable to save answer attempt. Please try again later.';
+                errorMessage.classList.add('show');
+                errorTimeout = setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                    errorMessage.innerText = '';
+                }, 5200);
+                return;
+            }
+
+            if (input.toLowerCase() === 'buggalu') {
                 nextScreen(0, 1);
             } else {
-                error.innerText = 'Wrong answer! Try again 😜';
-                setTimeout(() => error.innerText = '', 3000);
+                errorMessage.innerText = 'Gowri is crying for your wrong answer — please I beg you give proper answer for your beloved putiki.';
+                errorMessage.classList.add('show');
+                errorTimeout = setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                    errorMessage.innerText = '';
+                }, 5200);
             }
         }
 

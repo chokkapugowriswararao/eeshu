@@ -5,7 +5,6 @@ const path = require("path");
 
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
 
 const MONGO_URI = process.env.MONGO_URI;
 if (!MONGO_URI) {
@@ -31,7 +30,46 @@ const giftSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
+const answerSchema = new mongoose.Schema({
+  answerText: { type: String, required: true },
+  isCorrect: { type: Boolean, required: true },
+  createdAt: { type: Date, default: Date.now },
+});
+
 const Gift = mongoose.model("Gift", giftSchema);
+const AnswerAttempt = mongoose.model("AnswerAttempt", answerSchema);
+
+app.post("/submit-answer", async (req, res) => {
+  const { answerText } = req.body;
+
+  if (!answerText) {
+    return res.status(400).json({
+      success: false,
+      message: "answerText is required",
+    });
+  }
+
+  const trimmedAnswer = answerText.trim();
+  const isCorrect = trimmedAnswer.toLowerCase() === "buggalu";
+
+  try {
+    console.log('POST /submit-answer:', { trimmedAnswer, isCorrect });
+    const attempt = new AnswerAttempt({ answerText: trimmedAnswer, isCorrect });
+    await attempt.save();
+
+    res.json({
+      success: true,
+      isCorrect,
+      message: "Answer attempt saved",
+    });
+  } catch (error) {
+    console.error("Error saving answer attempt:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error while saving answer attempt",
+    });
+  }
+});
 
 app.post("/submit-gift", async (req, res) => {
   const { giftChoice } = req.body;
@@ -59,6 +97,8 @@ app.post("/submit-gift", async (req, res) => {
     });
   }
 });
+
+app.use(express.static(path.join(__dirname)));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
